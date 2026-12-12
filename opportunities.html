@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<div class="admin-head"><h1>Gestion des opportunités</h1><a class="btn outline" href="/admin">Retour au tableau de bord</a></div>
+<section class="form-wrap"><h2>Ajouter une opportunité</h2><form method="post" class="form-grid">
+<label>Titre de l'opportunité *<input name="titre" required placeholder="Ex. Formation en transformation agroalimentaire"></label>
+<label>Type<select name="type"><option>Emploi</option><option>Formation</option><option>Financement</option><option>Stage</option><option>Entrepreneuriat</option><option>Autre</option></select></label>
+<label>Organisme / partenaire<input name="organisme"></label><label>Date limite<input name="date_limite" type="date"></label>
+<label>Contact / lien<input name="contact" placeholder="Téléphone, e-mail ou lien"></label><label>Statut<select name="statut"><option>Active</option><option>Clôturée</option></select></label>
+<label class="full">Description<textarea name="description" rows="4"></textarea></label><div class="full"><button class="btn">Enregistrer l'opportunité</button></div></form></section>
+<section class="section"><h2>Opportunités enregistrées</h2><div class="table-scroll"><table><tr><th>Titre</th><th>Type</th><th>Organisme</th><th>Date limite</th><th>Statut</th><th>Action</th></tr>{% for o in rows %}<tr><td>{{o.titre}}<br><small>{{o.description}}</small></td><td>{{o.type}}</td><td>{{o.organisme or '—'}}</td><td>{{o.date_limite or '—'}}</td><td>{{o.statut}}</td><td><form method="post" action="/admin/opportunite/{{o.id}}/statut"><input type="hidden" name="statut" value="{{'Clôturée' if o.statut=='Active' else 'Active'}}"><button class="btn outline">{{'Clôturer' if o.statut=='Active' else 'Réactiver'}}</button></form></td></tr>{% else %}<tr><td colspan="6">Aucune opportunité enregistrée.</td></tr>{% endfor %}</table></div></section>{% endblock %}

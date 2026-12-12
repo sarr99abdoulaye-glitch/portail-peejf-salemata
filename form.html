@@ -1,0 +1,65 @@
+{% extends "base.html" %}{% block content %}<section class="form-wrap"><h1>Formulaire d'accueil des usagers</h1><p class="muted">Les champs marqués * sont obligatoires. Vos informations servent à étudier votre demande et assurer votre suivi par le PEEJF.</p>
+<form method="post" class="form-grid">
+<label>Nom *<input name="nom" required value="{{form.get('nom','')}}"></label><label>Prénom *<input name="prenom" required value="{{form.get('prenom','')}}"></label>
+<label>Sexe<select name="sexe"><option value="">Choisir</option><option>Femme</option><option>Homme</option></select></label><label>Date de naissance<input type="date" name="naissance"></label>
+<label>Téléphone *<input name="telephone" required value="{{form.get('telephone','')}}" placeholder="77 xxx xx xx"></label><label>Adresse e-mail<input type="email" name="email"></label>
+<label>Adresse / Village<input name="adresse" value="{{form.get('adresse','')}}"></label><label>Quartier<input name="quartier" value="{{form.get('quartier','')}}"></label>
+<label>Région
+<select name="region" id="region" required>
+<option value="">Choisir une région</option>
+{% for r in regions %}<option value="{{ r }}" {% if form.get('region') == r %}selected{% endif %}>{{ r }}</option>{% endfor %}
+</select></label>
+<label>Département
+<select name="departement" id="departement" required>
+<option value="">Choisir un département</option>
+{% if form.get('departement') %}<option value="{{ form.get('departement') }}" selected>{{ form.get('departement') }}</option>{% endif %}
+</select></label>
+<label>Profil<select name="situation"><option value="">Choisir</option><option>Jeune</option><option>Femme</option><option>Autre</option></select></label>
+<label>Diplôme obtenu
+<select name="diplome">
+<option value="">Choisir un diplôme</option>
+{% for d in diplomes %}<option value="{{ d }}" {% if form.get('diplome') == d %}selected{% endif %}>{{ d }}</option>{% endfor %}
+</select></label>
+<label>Niveau d'études / qualification
+<select name="niveau">
+<option value="">Choisir un niveau</option>
+{% for n in niveaux %}<option value="{{ n }}" {% if form.get('niveau') == n %}selected{% endif %}>{{ n }}</option>{% endfor %}
+</select></label><label>Domaine ou métier souhaité<input name="domaine" placeholder="Ex. couture, agriculture, commerce..."></label>
+<label>Type de besoin<select name="besoin"><option value="">Choisir</option><option>Recherche d'emploi</option><option>Formation / apprentissage</option><option>Création ou développement d'entreprise</option><option>Financement / orientation</option><option>Autre</option></select></label>
+<label class="full">Décrivez votre projet ou votre demande<textarea name="projet" rows="4"></textarea></label>
+<div class="full"><button class="btn" type="submit">Envoyer ma demande</button></div></form>
+<script>
+const departementsParRegion = {
+  "Dakar": ["Dakar", "Guédiawaye", "Pikine", "Rufisque"],
+  "Diourbel": ["Bambey", "Diourbel", "Mbacké"],
+  "Fatick": ["Fatick", "Foundiougne", "Gossas"],
+  "Kaffrine": ["Birkelane", "Kaffrine", "Koungheul", "Malem-Hodar"],
+  "Kaolack": ["Guinguinéo", "Kaolack", "Nioro du Rip"],
+  "Kédougou": ["Kédougou", "Salemata", "Saraya"],
+  "Kolda": ["Kolda", "Médina Yoro Foulah", "Vélingara"],
+  "Louga": ["Kébémer", "Linguère", "Louga"],
+  "Matam": ["Kanel", "Matam", "Ranérou-Ferlo"],
+  "Saint-Louis": ["Dagana", "Podor", "Saint-Louis"],
+  "Sédhiou": ["Bounkiling", "Goudomp", "Sédhiou"],
+  "Tambacounda": ["Bakel", "Goudiry", "Koumpentoum", "Tambacounda"],
+  "Thiès": ["Mbour", "Thiès", "Tivaouane"],
+  "Ziguinchor": ["Bignona", "Oussouye", "Ziguinchor"]
+};
+const regionSelect = document.getElementById('region');
+const departementSelect = document.getElementById('departement');
+const ancienDepartement = departementSelect.value;
+function actualiserDepartements(valeurChoisie = '') {
+  const liste = departementsParRegion[regionSelect.value] || [];
+  departementSelect.innerHTML = '<option value="">Choisir un département</option>';
+  liste.forEach(function(dep) {
+    const option = document.createElement('option');
+    option.value = dep;
+    option.textContent = dep;
+    if (dep === valeurChoisie) option.selected = true;
+    departementSelect.appendChild(option);
+  });
+}
+regionSelect.addEventListener('change', function() { actualiserDepartements(); });
+if (regionSelect.value) actualiserDepartements(ancienDepartement);
+</script>
+</section>{% endblock %}
